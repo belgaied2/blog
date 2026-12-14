@@ -1,7 +1,7 @@
 ---
 title: "Latitude.sh after Equinix Metal: a Harvester verdict"
-description: "Equinix Metal shut down in June 2026. After four runs installing Harvester on Latitude.sh, here is what the platform handles, what it does not, and who should care."
-summary: "Equinix Metal shut down in June 2026. After four runs installing Harvester on Latitude.sh, here is what the platform handles, what it does not, and who should care."
+description: "Equinix Metal shut down in June 2026. After four Harvester installs on Latitude.sh, what the platform handles, what it does not, and who should care."
+summary: "Equinix Metal shut down in June 2026. After four Harvester installs on Latitude.sh, what the platform handles, what it does not, and who should care."
 date: 2026-11-26T10:30:00+01:00
 tags:
   - Harvester
@@ -40,7 +40,7 @@ This makes it a good basis for Harvester deployments.
 
 ## What worked in my tests
 
-A three-node HA cluster in Dallas, on a private VLAN, with a Tailscale router VM providing access and egress (can be the basis for a VPC peering solution):
+A three-node HA cluster in Dallas, on a private VLAN, with a Tailscale router VM providing access and egress (which can be the basis for a VPC peering solution):
 
 |           |                                                         |
 | --------- | ------------------------------------------------------- |

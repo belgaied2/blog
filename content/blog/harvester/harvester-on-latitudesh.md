@@ -41,10 +41,10 @@ So, I went ahead and tried deploying Harvester on Latitude.sh, first manually, w
 ## The 10,000 feet view
 
 - Three Harvester nodes on Latitude.sh
-- Cost: $3.36/hour for all 3
+- Cost: $3.36/hour for all three
 - Takes about 40 minutes from `terraform apply` to a working Harvester Dashboard.
 
-This post will focus on the technical implementation: the choices, the scripts, the pain points. If you are more interested in the comparison to Equinix Metal, check out the [Latitude.sh after Equinix Metal](/blog/harvester/latitude-vs-metal/) post, which covers whether it is a good replacement.
+If you are interested in the comparison to Equinix Metal, check out the [Latitude.sh after Equinix Metal](/blog/harvester/latitude-vs-metal/) post, which covers whether it is a good replacement.
 
 ## Let's get to the nitty-gritty details
 
@@ -62,7 +62,7 @@ A single node is cheaper and simpler, on `m4.metal.small` at $0.81/h, and it sho
 
 ### How the install works
 
-Since no Bare Metal cloud service will offer you complete control over DHCP, there will be no TFTP server and no DHCP customisation. However, Latitude.sh offers you the option to use custom iPXE scripts when creating a node. So, my choice was to generate iPXE scripts dynamically using Terraform.
+Since no Bare Metal cloud service offers complete control over DHCP, there is no TFTP server and no DHCP customisation. However, Latitude.sh offers you the option to use custom iPXE scripts when creating a node. So, my choice was to generate iPXE scripts dynamically using Terraform.
 
 The script carries the kernel, initrd and root filesystem URLs plus every installer argument, so the server needs nothing from your network except HTTPS to `releases.rancher.com`.
 
@@ -96,7 +96,7 @@ The script handles that verification for you:
 ip -br link
 ```
 
-**Note: The installer UI and logs run on `tty1`, not on the serial console**, even with `harvester.install.tty=ttyS0`. The out-of-band SOL session printed its banner and nothing else, while the installer was busy on the graphical console in the Latitude dashboard. Use Remote Access there for the discovery boot, not the serial console.
+**Note:** The installer UI and logs run on `tty1`, not on the serial console, even with `harvester.install.tty=ttyS0`. The out-of-band SOL session printed its banner and nothing else, while the installer was busy on the graphical console in the Latitude dashboard. Use Remote Access there for the discovery boot, not the serial console.
 
 ### Timing the automatic installation
 
@@ -124,9 +124,9 @@ When you deploy Harvester, each node has an IP, and the cluster should expose a 
 
 Since I was not looking for production use, I tested three configurations. But not all of them might make sense in a production deployment:
 
-1. All three servers have public IPs that are automatically assigned by Latitude.sh.
-2. All three servers are on a public network, and get public IPs in the same subnet.
-3. A private VLAN with a router VM (the best solution for production).
+- All three servers have public IPs that are automatically assigned by Latitude.sh.
+- All three servers are on a public network, and get public IPs in the same subnet.
+- A private VLAN with a router VM (the best solution for production).
 
 ### Public networking, one `/31` per server
 
@@ -205,7 +205,11 @@ Cost:
 
 ## The record, and what it costs
 
-All four runs are in the repository, with timestamps, error strings and costs: `docs/RUN-2026-11-23.md`, `RUN-2026-11-24-HA.md`, `RUN-2026-11-24-VLAN.md`.
+All four runs are in the repository, with timestamps, error strings and costs:
+
+- `docs/RUN-2026-11-23.md`
+- `docs/RUN-2026-11-24-HA.md`
+- `docs/RUN-2026-11-24-VLAN.md`
 
 ```sh
 terraform destroy
@@ -218,8 +222,8 @@ Then confirm the project shows zero servers in the dashboard. A forgotten three-
 If you need to remember a couple of items from this article, they should be the following:
 
 - It is possible to deploy Harvester v1.9 onto Latitude.sh in a fully automated way using Terraform and iPXE, and still benefit from Harvester's full functionality, including bridged networking.
-- The best approach would be nodes in a private network that is routed through a VM acting as a Tailscale subnet router.
+- The best approach would be to place the nodes in a private network routed through a VM acting as a Tailscale subnet router.
 - The code lives at https://github.com/belgaied2/harvester-latitudesh
-- You can test it yourself for less than $1 (single node, lower tier server, less than 1 hour of lab).
+- You can test it yourself for less than $1 with a single node on the lower tier server and less than an hour of lab.
 
 If you have any suggestions, don't hesitate to create an issue or a pull request.
