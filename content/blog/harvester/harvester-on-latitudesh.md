@@ -20,7 +20,7 @@ keywords:
 
 > A Terraform module that deploys bare metal servers on Latitude.sh and installs Harvester unattended over iPXE. It particularly covers the UEFI requirement and the networking approach.
 
-## Why would you run Harvester on Latitude.sh
+## Why run Harvester on Latitude.sh
 
 Renting Bare Metal servers on the cloud can be a very viable solution for playing with [Harvester HCI](https://harvesterhci.io/). It is useful for rapidly deploying and then destroying test environments and POCs, or for adding some elasticity to your on-premises deployment. For example, while many enterprises would love to run AI workloads on virtualized infrastructure, getting GPUs for on-premises data centers rarely makes sense in the current market.
 
@@ -221,7 +221,7 @@ Then confirm the project shows zero servers in the dashboard. A forgotten three-
 
 If you need to remember a couple of items from this article, they should be the following:
 
-- It is possible to deploy Harvester v1.9 onto Latitude.sh in a fully automated way using Terraform and iPXE, and still benefit from Harvester's full functionality, including bridged networking.
+- It is possible to deploy Harvester v1.9 onto Latitude.sh in a fully automated way using Terraform and iPXE, and still benefit from Harvester's most important features, including bridged networking.
 - The best approach would be to place the nodes in a private network routed through a VM acting as a Tailscale subnet router.
 - The code lives at https://github.com/belgaied2/harvester-latitudesh
 - You can test it yourself for less than $1 with a single node on the lower tier server and less than an hour of lab.
