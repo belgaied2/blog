@@ -3,10 +3,10 @@
 {{ end }}
 
 {{ define "main" }}
-{{ $overlay := .Site.Data.speaking.sessions }}
-{{ $sessions := .Site.Data.sessionize.sessions }}
-{{ $events := .Site.Data.sessionize.events }}
-{{ $speaker := .Site.Data.sessionize.speaker }}
+{{ $overlay := hugo.Data.speaking.sessions }}
+{{ $sessions := hugo.Data.sessionize.sessions }}
+{{ $events := hugo.Data.sessionize.events }}
+{{ $speaker := hugo.Data.sessionize.speaker }}
 
 <div class="main-content">
     <div class="mainheading">
