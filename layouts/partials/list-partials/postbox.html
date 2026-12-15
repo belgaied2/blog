@@ -18,7 +18,7 @@
     <div class="card h-100 post-card">
         <a class="post-card-cover" href="{{ .RelPermalink }}" tabindex="-1">
             {{ if $cover }}
-            <img src="{{ $cover }}" alt="{{ .Title }}" loading="lazy" decoding="async" width="1200" height="900">
+            <img src="{{ $cover }}" alt="{{ .Title }}" loading="lazy" decoding="async" width="1200" height="630">
             {{ else }}
             <span class="post-cover-placeholder">
                 <span class="post-cover-letter">{{ substr .Title 0 1 }}</span>

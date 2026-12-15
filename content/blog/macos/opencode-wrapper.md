@@ -3,6 +3,7 @@ title: "Wrapping OpenCode in a .app to fix macOS LAN access"
 description: "The full recipe: an app bundle with a bundle identifier, a launch agent that claims it, ad-hoc signing, the cutover, and what to redo after every upgrade."
 summary: "The full recipe: an app bundle with a bundle identifier, a launch agent that claims it, ad-hoc signing, the cutover, and what to redo after every upgrade."
 date: 2026-11-12T10:00:00+01:00
+cover: "/covers/opencode-wrapper.webp"
 tags:
   - macOS
   - Networking

@@ -3,6 +3,7 @@ title: "Latitude.sh after Equinix Metal: a Harvester verdict"
 description: "Equinix Metal shut down in June 2026. After four Harvester installs on Latitude.sh, what the platform handles, what it does not, and who should care."
 summary: "Equinix Metal shut down in June 2026. After four Harvester installs on Latitude.sh, what the platform handles, what it does not, and who should care."
 date: 2026-11-26T10:30:00+01:00
+cover: "/covers/latitude-vs-metal.webp"
 tags:
   - Harvester
   - Latitude.sh

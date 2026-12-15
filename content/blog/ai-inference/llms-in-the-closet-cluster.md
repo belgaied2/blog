@@ -3,6 +3,7 @@ title: "LLMs on homelab Kubernetes: llm-d, vLLM, HAMi and Kaito"
 description: "GPU sharing, vLLM and cache-aware routing on hardware you own, and how much of the production AI inference stack you can learn at home."
 summary: "GPU sharing, vLLM and cache-aware routing on hardware you own, and how much of the production AI inference stack you can learn at home."
 date: 2026-10-23T10:00:00+02:00
+cover: "/covers/llms-in-the-closet-cluster.webp"
 tags:
   - Kubernetes
   - AI
