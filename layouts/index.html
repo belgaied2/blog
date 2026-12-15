@@ -28,10 +28,26 @@
     <section class="home-section">
         <h2 class="home-heading">Latest</h2>
         {{ range first 4 $posts }}
+        {{ $images := .Resources.ByType "image" }}
+        {{ $cover := "" }}
+        {{ with .Params.cover }}
+            {{ $cover = . | strings.TrimPrefix "/" | relURL }}
+        {{ else }}
+            {{ with $images.GetMatch "*cover*" }}{{ $cover = .RelPermalink }}{{ end }}
+        {{ end }}
         <article class="home-entry">
-            <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-            <p class="home-meta">{{ .Date.Format "2 Jan 2006" }} · {{ .ReadingTime }} min read{{ with .Params.tags }} · {{ delimit (first 2 .) ", " }}{{ end }}</p>
-            <p class="home-summary">{{ .Summary | plainify | htmlUnescape | truncate 200 }}</p>
+            <a class="home-entry-thumb" href="{{ .RelPermalink }}" tabindex="-1">
+                {{ if $cover }}
+                <img src="{{ $cover }}" alt="{{ .Title }}" loading="lazy" decoding="async" width="1200" height="630">
+                {{ else }}
+                <span class="home-entry-placeholder">{{ substr .Title 0 1 }}</span>
+                {{ end }}
+            </a>
+            <div class="home-entry-body">
+                <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                <p class="home-meta">{{ .Date.Format "2 Jan 2006" }} · {{ .ReadingTime }} min read{{ with .Params.tags }} · {{ delimit (first 2 .) ", " }}{{ end }}</p>
+                <p class="home-summary">{{ .Summary | plainify | htmlUnescape | truncate 200 }}</p>
+            </div>
         </article>
         {{ end }}
     </section>
