@@ -42,10 +42,18 @@
                     </div>
 
                     <!-- Post Featured Image -->
-                    {{$images := .Resources.ByType "image"}}
-                    {{with $images.GetMatch "*cover*" }}
-                        <img class="featured-image img-fluid" src="{{ .Permalink }}" alt="thumbnail for this post">
-                    {{end}}
+                    {{ $cover := "" }}
+                    {{ with .Params.cover }}
+                        {{ $cover = . | strings.TrimPrefix "/" | relURL }}
+                    {{ else }}
+                        {{ $images := .Resources.ByType "image" }}
+                        {{ with $images.GetMatch "*cover*" }}
+                            {{ $cover = .RelPermalink }}
+                        {{ end }}
+                    {{ end }}
+                    {{ with $cover }}
+                        <img class="featured-image img-fluid" src="{{ . }}" alt="{{ $.Title }}">
+                    {{ end }}
                     <!-- End Featured Image -->
 
                     {{/* Long articles get a table of contents; short ones do not need one. */}}

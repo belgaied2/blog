@@ -37,6 +37,14 @@
 
 	{{ template "_internal/opengraph.html" . }}
 	{{ template "_internal/twitter_cards.html" . }}
+	{{ with .Params.cover }}
+	{{ $coverPath := strings.TrimPrefix "/" . }}
+	<meta property="og:image" content="{{ $coverPath | absURL }}">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="{{ $coverPath | absURL }}">
+	{{ end }}
 
 	{{ if .IsHome }}
 	{{ $person := dict
@@ -68,7 +76,9 @@
 		"publisher" (dict "@type" "Person" "name" .Site.Params.author.name)
 	}}
 	{{ with .Params.tags }}{{ $ld = merge $ld (dict "keywords" (delimit . ", ")) }}{{ end }}
-	{{ with .Params.image }}{{ $ld = merge $ld (dict "image" (. | absURL)) }}{{ end }}
+	{{ $ldImage := .Params.image }}
+	{{ if not $ldImage }}{{ $ldImage = .Params.cover }}{{ end }}
+	{{ with $ldImage }}{{ $ld = merge $ld (dict "image" (strings.TrimPrefix "/" . | absURL)) }}{{ end }}
 	<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
 	{{ end }}
 
