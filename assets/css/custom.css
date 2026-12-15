@@ -418,6 +418,65 @@ details.post-toc[open] {
     margin: .15rem 0 0;
 }
 
+/* Event logos */
+.talk-event-logo-inline {
+    height: 1.35em;
+    width: auto;
+    max-width: 4.2em;
+    object-fit: contain;
+    vertical-align: -.22em;
+    margin-right: .35em;
+}
+
+.talk-events li {
+    margin-bottom: .9rem;
+}
+
+.talk-event-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.talk-event-logo-slot {
+    flex: 0 0 138px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.talk-event-logo {
+    max-width: 138px;
+    max-height: 48px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.talk-event-text {
+    min-width: 0;
+}
+
+.talk-event-text strong {
+    display: block;
+}
+
+@media (max-width: 575px) {
+    .talk-event-row {
+        gap: .75rem;
+    }
+    .talk-event-logo-slot {
+        flex-basis: 88px;
+        height: 40px;
+    }
+    .talk-event-logo {
+        max-width: 88px;
+        max-height: 40px;
+    }
+}
+
 /* About page portrait */
 .about-photo {
     float: right;
