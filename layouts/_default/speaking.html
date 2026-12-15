@@ -7,6 +7,7 @@
 {{ $sessions := hugo.Data.sessionize.sessions }}
 {{ $events := hugo.Data.sessionize.events }}
 {{ $speaker := hugo.Data.sessionize.speaker }}
+{{ $eventLogos := hugo.Data.speaking.event_logos }}
 
 <div class="main-content">
     <div class="mainheading">
@@ -26,7 +27,7 @@
             <h3><a href="{{ .sessionUrl }}">{{ .title }}</a></h3>
             {{ with $meta }}
             {{ with .events }}
-            <p class="talk-meta">{{ range $i, $e := . }}{{ if $i }}; {{ end }}{{ $e.name }}{{ with $e.date }} · {{ . }}{{ end }}{{ end }}</p>
+            <p class="talk-meta">{{ range $i, $e := . }}{{ if $i }}; {{ end }}{{ with index $eventLogos $e.name }}<img class="talk-event-logo-inline" src="{{ strings.TrimPrefix "/" . | relURL }}" alt="" loading="lazy"> {{ end }}{{ $e.name }}{{ with $e.date }} · {{ . }}{{ end }}{{ end }}</p>
             {{ end }}
             {{ with .summary }}<p class="talk-summary">{{ . }}</p>{{ end }}
             {{ with .links }}
@@ -42,8 +43,15 @@
         <ul class="talk-events">
             {{ range sort $events "eventStartDate" "desc" }}
             <li>
-                <strong>{{ .name }}</strong>
-                <span class="talk-meta">{{ .location }}{{ with .eventStartDate }} · {{ (time.AsTime .).Format "January 2006" }}{{ end }}</span>
+                <div class="talk-event-row">
+                    {{ with index $eventLogos .name }}
+                    <span class="talk-event-logo-slot"><img class="talk-event-logo" src="{{ strings.TrimPrefix "/" . | relURL }}" alt="" loading="lazy"></span>
+                    {{ end }}
+                    <div class="talk-event-text">
+                        <strong>{{ .name }}</strong>
+                        <span class="talk-meta">{{ .location }}{{ with .eventStartDate }} · {{ (time.AsTime .).Format "January 2006" }}{{ end }}</span>
+                    </div>
+                </div>
             </li>
             {{ end }}
         </ul>

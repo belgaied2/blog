@@ -7,6 +7,11 @@
 # The API returns sessions and events as separate lists with no link between
 # them, so events are recorded here by hand. Order is newest first.
 
+event_logos:
+  "KCD UK Edinburgh 2026": "/images/speaking/kcd-uk.webp"
+  "Cloud Native Summit 2026": "/images/speaking/cloud-native-summit.svg"
+  "KCD Czech & Slovak 2026": "/images/speaking/kcd-czech-slovak.webp"
+
 sessions:
   "195041":
     events:
