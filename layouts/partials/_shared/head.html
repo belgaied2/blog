@@ -89,7 +89,8 @@
 	<link href="https://fonts.googleapis.com/css?family=Merriweather:300,300i,400,400i,700,700i" rel="stylesheet">
 	<link href="{{ "css/medium.css" | relURL }}" rel="stylesheet">
 	<link href="{{ "css/additional.css" | relURL }}" rel="stylesheet">
-	<link href="{{ "css/custom.css" | relURL }}" rel="stylesheet">
+	{{ $customCss := resources.Get "css/custom.css" | resources.Fingerprint }}
+	<link href="{{ $customCss.RelPermalink }}" rel="stylesheet" integrity="{{ $customCss.Data.Integrity }}">
 	<script defer src="{{ "js/copy-code.js" | relURL }}"></script>
 	<script defer src="{{ "js/lightbox.js" | relURL }}"></script>
 	<!-- Google tag (gtag.js) -->
