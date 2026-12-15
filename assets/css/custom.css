@@ -419,10 +419,10 @@ details.post-toc[open] {
 }
 
 /* Event logos */
-.talk-event-logo-inline {
+.article-post .talk-event-logo-inline {
     height: 1.35em;
     width: auto;
-    max-width: 4.2em;
+    max-width: 6.4em;
     object-fit: contain;
     vertical-align: -.22em;
     margin-right: .35em;
