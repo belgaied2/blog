@@ -512,3 +512,194 @@ html.lightbox-open body {
         padding: 3rem .5rem .5rem;
     }
 }
+
+/* /blog listing */
+:root {
+    --post-ink: #0b2b20;
+    --post-brand: #038252;
+    --post-brand-dark: #026b43;
+    --post-muted: rgba(11, 43, 32, .68);
+    --post-meta: rgba(11, 43, 32, .52);
+    --post-line: rgba(11, 43, 32, .1);
+}
+
+.blog-listing .mainheading {
+    margin-bottom: 1.4rem;
+}
+
+.blog-listing .mainheading .lead {
+    color: var(--post-muted);
+    font-size: 1.05rem;
+    line-height: 1.55;
+}
+
+.blog-listing .article-post {
+    color: var(--post-muted);
+    font-size: .98rem;
+    line-height: 1.6;
+    margin-bottom: 2.25rem;
+}
+
+.blog-listing .article-post p:last-child {
+    margin-bottom: 0;
+}
+
+.listrecent .post-card {
+    border: 1px solid var(--post-line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: none;
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.listrecent .post-card:hover {
+    border-color: rgba(3, 130, 82, .35);
+    box-shadow: 0 10px 26px rgba(11, 43, 32, .08);
+    transform: translateY(-2px);
+}
+
+.listrecent .post-card-cover {
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #f5f2e9;
+}
+
+.listrecent .post-card-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.post-cover-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.25rem;
+    background: radial-gradient(circle at 82% 18%, #0a9a62 0%, #038252 48%, #026b43 100%);
+    color: #f5f2e9;
+}
+
+.post-cover-letter {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 4.8rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.post-cover-label {
+    font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    opacity: .86;
+}
+
+.listrecent .post-card-body {
+    display: flex;
+    flex-direction: column;
+    padding: 1.15rem 1.25rem .95rem;
+}
+
+.post-card-category {
+    margin: 0 0 .55rem;
+    line-height: 1;
+}
+
+.post-card-category a {
+    display: inline-block;
+    padding: .3rem .55rem;
+    border-radius: 999px;
+    background: rgba(3, 130, 82, .09);
+    color: var(--post-brand-dark);
+    font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    font-size: .66rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.post-card-category a:hover {
+    background: var(--post-brand);
+    color: #fff;
+}
+
+.listrecent h2.post-card-title {
+    font-size: 1.22rem;
+    line-height: 1.3;
+    font-weight: 700;
+    margin: 0 0 .55rem;
+}
+
+.post-card-title a {
+    color: var(--post-ink);
+    text-decoration: none;
+}
+
+.post-card-title a:hover {
+    color: var(--post-brand);
+    text-decoration: none;
+}
+
+.post-card-summary {
+    color: var(--post-muted);
+    font-size: .95rem;
+    line-height: 1.55;
+    margin: 0;
+}
+
+.listrecent .post-card-footer {
+    border-top: 1px solid var(--post-line);
+    background: #fff;
+    padding: .8rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    font-size: .78rem;
+    color: var(--post-meta);
+}
+
+.listrecent .post-card-footer .post-date {
+    color: var(--post-meta);
+}
+
+.post-read-more {
+    color: var(--post-brand);
+    font-weight: 600;
+    font-size: .8rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.post-read-more:hover {
+    color: var(--post-brand-dark);
+    text-decoration: none;
+}
+
+.post-read-more span {
+    margin-left: .15rem;
+}
+
+.post-card-category a:focus-visible,
+.post-card-title a:focus-visible,
+.post-read-more:focus-visible,
+.post-card-cover:focus-visible {
+    outline: 2px solid var(--post-brand);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .listrecent .post-card {
+        transition: none;
+    }
+    .listrecent .post-card:hover {
+        transform: none;
+    }
+}
