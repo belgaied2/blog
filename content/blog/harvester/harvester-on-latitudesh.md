@@ -3,6 +3,7 @@ title: "Installing Harvester on Latitude.sh with Terraform and iPXE"
 description: "How to install Harvester v1.9 on Latitude.sh bare metal with Terraform and iPXE, including the three network configurations I tested and the one to use."
 summary: "How to install Harvester v1.9 on Latitude.sh bare metal with Terraform and iPXE, including the three network configurations I tested and the one to use."
 date: 2026-11-26T10:00:00+01:00
+cover: "/covers/harvester-on-latitudesh.webp"
 tags:
   - Harvester
   - Latitude.sh

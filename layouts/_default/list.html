@@ -3,7 +3,7 @@
 {{ end }}
 
 {{ define "main" }}
-<div class="main-content">
+<div class="main-content blog-listing">
     <div class="mainheading">
         <h1 class="posttitle">{{ .Title }}</h1>
         {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
@@ -17,7 +17,7 @@
         <div class="row listrecent">
             {{ $pages := .Pages }}
             {{ if .IsSection }}{{ $pages = .RegularPagesRecursive }}{{ end }}
-            {{ $paginator := .Paginate $pages 6 }}
+            {{ $paginator := .Paginate $pages 9 }}
             {{ range $paginator.Pages }}
                 {{- partial "list-partials/postbox.html" . -}}
             {{ end }}
